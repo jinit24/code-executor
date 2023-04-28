@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -40,7 +39,6 @@ func Test_executeHandler_Hello_World(t *testing.T) {
 			t.Errorf("handler returned wrong status code: got %v want %v", status, http.StatusOK)
 		}
 
-		fmt.Printf("%+v", rr.Body)
 		// Check the content type of the response
 		expectedContentType := "application/json"
 		if contentType := rr.Header().Get("Content-Type"); contentType != expectedContentType {
