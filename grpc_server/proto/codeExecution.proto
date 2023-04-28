@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package codeExecutionProto;
+
+message CodeExecuteRequest {
+  string language = 1;
+  string code = 2;
+}
+
+message CodeExecuteResponse {
+  string output = 1;
+  string duration = 2;
+  string error = 3;
+}
+
+service CodeExecution {
+  rpc ExecuteCode(CodeExecuteRequest) returns (CodeExecuteResponse);
+}
