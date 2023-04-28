@@ -66,7 +66,7 @@ func executeHandler(w http.ResponseWriter, r *http.Request) {
 	defer os.RemoveAll(tempDirectory) // clean up the temporary file
 
 	// Execute the code based on the specified language
-	response, err := executeCode(request.Language, codeFile)
+	response, err := executeCode(request.Language, codeFile, request.ClassName)
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
 		json.NewEncoder(w).Encode(response)
@@ -154,7 +154,7 @@ func executeCommandAndGetError(command string, args string) (string, string) {
 }
 
 // executeCode executes the code based on the specified language
-func executeCode(language string, codeFile *os.File) (CodeExecuteResponse, error) {
+func executeCode(language string, codeFile *os.File, className string) (CodeExecuteResponse, error) {
 	var output, errorString string
 	var err error
 	startTime := time.Now()
@@ -164,7 +164,7 @@ func executeCode(language string, codeFile *os.File) (CodeExecuteResponse, error
 		if errorString != "" {
 			return CodeExecuteResponse{Error: fmt.Sprintf("Failed to execute code: %s", errorString)}, nil
 		}
-		output, errorString = executeCommandAndGetError("java", "Main") // execute the compiled Java code
+		output, errorString = executeCommandAndGetError("java", className) // execute the compiled Java code
 		if errorString != "" {
 			return CodeExecuteResponse{Error: fmt.Sprintf("Failed to execute code: %s", errorString)}, nil
 		}
