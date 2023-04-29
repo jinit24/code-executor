@@ -13,12 +13,12 @@
 4. But assigning the permissions is turning out to be very tricky.
 
 ### Idea 2
-0. Need to make sure all files by default can be accessed only by root.
-1. Root user creates initial java/python file from input in /tmp/xyz. (Done)
-2. Now create a new user and assign it read/execute access to only this file. (Done)
-3. Execute code as new user. (Done)
-4. Delete new user. (Done)
-5. Return response. (Done)
+1. Need to make sure all files by default can be accessed only by root.
+2. Root user creates initial java/python file from input in /tmp/xyz. (Done)
+3. Now create a new user and assign it read/execute access to only this file. (Done)
+4. Execute code as new user. (Done)
+5. Delete new user. (Done)
+6. Return response. (Done)
 
 
 ## Useful feature 

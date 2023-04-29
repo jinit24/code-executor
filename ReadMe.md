@@ -5,6 +5,7 @@
 1. Works for python and java.
 2. Inputs language, class_name and code. Check hello-world tests and below cURL example.
 3. Creates a temp directory and executes code there and returns either error or response.
+4. Added separate user for each execution
 
 ## GRPC server
 
@@ -18,6 +19,7 @@
 3. Refactor http server code.
 4. Adding metrics and logging.
 5. Deployment(GCP, AWS or Azure) and kubernetes. Networking, VPC and other unknowns
+6. Add tests for Docker.
 
 ## Run Steps
 
