@@ -14,28 +14,30 @@
 ## To do
 
 1. Figure out GRPC vs HTTP. Which is more suitable and better?
-2. Adding security and preventing malicious code. Prevent other network calls
+2. Adding security and preventing malicious code. Prevent other network calls.
 3. Refactor http server code.
 4. Adding metrics and logging.
 5. Deployment(GCP, AWS or Azure) and kubernetes. Networking, VPC and other unknowns
 
 ## Run Steps
 
-1. Start http server using:
+1. Creating temporary non-root user
+   ```bash
+   su execution_user
+   sudo passwd --delete execution_user
+   ```
+
+2. Start http server using:
     ```bash
     cd http_server
    go build
    ./http_server
     ``` 
-2. Send input:
+3. Send input:
     ```bash
     curl --location --request GET 'localhost:8080/execute' \
     --header 'Content-Type: text/plain' \
-    --data-raw '{
-        "language": "java",
-        "code" : "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Hello Doc\");\n  }\n}\n",
-        "class_name" : "Main"
-    }'
+    --data-raw ':'
     ```
 
 ## DockerBuild Steps:
