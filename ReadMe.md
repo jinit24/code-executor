@@ -37,9 +37,13 @@
     ``` 
 3. Send input:
     ```bash
-    curl --location --request GET 'localhost:8080/execute' \
-    --header 'Content-Type: text/plain' \
-    --data-raw ':'
+   curl --location 'localhost:8080/execute' \
+   --header 'Content-Type: text/plain' \
+   --data '{
+   "language": "java",
+   "code" : "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Hello, World!\");\n  }\n}\n",
+   "class_name" : "Main"
+   }'
     ```
 
 ## DockerBuild Steps:
