@@ -51,7 +51,12 @@ func TestSuite(t *testing.T) {
 	for _, test := range tests {
 		t.Run(test.language, func(t *testing.T) {
 			resp := sendRequestAndValidateResponse(test.code)
-			defer resp.Body.Close()
+			defer func(Body io.ReadCloser) {
+				err := Body.Close()
+				if err != nil {
+					fmt.Errorf("failed to close body")
+				}
+			}(resp.Body)
 			// Check if the response status code is 200 OK
 			assert.Equal(t, http.StatusOK, resp.StatusCode)
 
