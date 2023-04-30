@@ -6,9 +6,11 @@ require (
 	github.com/golang/protobuf v1.5.2
 	github.com/google/uuid v1.3.0
 	google.golang.org/grpc v1.54.0
+	gotest.tools/v3 v3.4.0
 )
 
 require (
+	github.com/google/go-cmp v0.5.9 // indirect
 	golang.org/x/net v0.8.0 // indirect
 	golang.org/x/sys v0.6.0 // indirect
 	golang.org/x/text v0.8.0 // indirect

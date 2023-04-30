@@ -82,7 +82,7 @@ func processRequest(w http.ResponseWriter, request CodeExecuteRequest) CodeExecu
 
 	user, err := user.Current()
 	username := user.Username
-	if ifInsideDocker() {
+	if insideDocker() {
 		// Create new user and assign permissions for file
 		username, err = createNewUser()
 		defer deleteUser(username)
@@ -102,7 +102,8 @@ func processRequest(w http.ResponseWriter, request CodeExecuteRequest) CodeExecu
 	// Execute the code based on the specified language
 	response, timeTaken, err := executeCode(request.Language, codeFile, username)
 	if err != nil {
-		return CodeExecuteResponse{Error: err.Error(), Time: timeTaken}
+		w.WriteHeader(http.StatusBadRequest)
+		return CodeExecuteResponse{Output: response, Error: err.Error(), Time: timeTaken}
 	}
 	return CodeExecuteResponse{Output: response, Time: timeTaken}
 }

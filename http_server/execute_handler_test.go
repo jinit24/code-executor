@@ -20,7 +20,7 @@ func Test_executeHandler_Hello_World(t *testing.T) {
 		"code": "print('Hello, World!')", 
 		"language": "python"
 	}`)
-	expectedOutput := "Hello, World!"
+	expectedOutput := "Hello, World!\n"
 
 	for _, req := range [2]*strings.Reader{javaRequest, pythonRequest} {
 		// Create a new HTTP request to the /execute endpoint

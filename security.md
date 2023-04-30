@@ -2,7 +2,7 @@
 
 ## Requirements
 1. Networking - Prevent access to rest of the internet to download or upload data. Access to be restricted only to backed service.
-2. File System Access - Non-root mode, java/python code cannot create/edit/delete files. 
+2. File System Access - Non-root mode, java/python code cannot create/edit/delete files. (Done)
 
 ### Implementing file system access Ideas
 
@@ -20,10 +20,11 @@
 5. Delete new user. (Done)
 6. Return response. (Done)
 
-NEEDS VERIFICATION.
+NEEDS VERIFICATION - Added security_test
 
 ## Useful feature 
 1. Audit logging https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+2. Using RedHat Linux - https://www.redhat.com/sysadmin/mastering-systemd
 
 ## Questions
 1. On what level would it be preferable kubernetes or docker?
