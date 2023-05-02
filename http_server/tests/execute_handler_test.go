@@ -1,6 +1,7 @@
-package main
+package tests
 
 import (
+	"code-executor/http_server/handlers"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -33,7 +34,7 @@ func Test_executeHandler_Hello_World(t *testing.T) {
 		rr := httptest.NewRecorder()
 
 		// Call the ExecuteHandler function and pass in the recorder and request
-		executeHandler(rr, req)
+		handlers.ExecuteHandler(rr, req)
 
 		// Check the status code of the response
 		if status := rr.Code; status != http.StatusOK {
@@ -80,7 +81,7 @@ func Test_executeHandler_Loop_time(t *testing.T) {
 		rr := httptest.NewRecorder()
 
 		// Call the ExecuteHandler function and pass in the recorder and request
-		executeHandler(rr, req)
+		handlers.ExecuteHandler(rr, req)
 
 		// Check the status code of the response
 		if status := rr.Code; status != http.StatusOK {

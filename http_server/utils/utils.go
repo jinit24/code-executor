@@ -1,4 +1,4 @@
-package main
+package utils
 
 import (
 	"errors"
@@ -10,14 +10,14 @@ import (
 	"time"
 )
 
-func insideDocker() bool {
+func InsideDocker() bool {
 	if _, err := os.Stat("/.dockerenv"); os.IsNotExist(err) {
 		return false
 	}
 	return true
 }
 
-func createNewUser() (string, error) {
+func CreateNewUser() (string, error) {
 	username := uuid.New().String()
 	cmd := exec.Command("adduser", "-D", username)
 	_, err := cmd.CombinedOutput()
@@ -29,7 +29,7 @@ func createNewUser() (string, error) {
 	return username, nil
 }
 
-func deleteUser(username string) error {
+func DeleteUser(username string) error {
 	cmd := exec.Command("deluser", "--remove-home", username)
 	_, err := cmd.CombinedOutput()
 	if err != nil {
@@ -40,7 +40,7 @@ func deleteUser(username string) error {
 	return nil
 }
 
-func giveUserPermissions(username string, filename string) error {
+func GiveUserPermissions(username string, filename string) error {
 	permission := "r-x"
 	cmd := exec.Command("setfacl", "-m", fmt.Sprintf("u:%s:%s", username, permission), ".")
 	//fmt.Printf("Command is :%s\n", cmd.String())
@@ -53,8 +53,8 @@ func giveUserPermissions(username string, filename string) error {
 	return nil
 }
 
-// writeCodeToFile writes the code to a temporary file as root user
-func writeCodeToFile(code string, name string, language string) (*os.File, string, error) {
+// WriteCodeToFile writes the code to a temporary file as root user
+func WriteCodeToFile(code string, name string, language string) (*os.File, string, error) {
 
 	ext, err := getFileExtension(language)
 	if err != nil {
@@ -102,15 +102,15 @@ func getFileExtension(language string) (string, error) {
 
 func executeCommandAndGetError(command string, args string, username string) (string, error) {
 	cmd := exec.Command("su", username, "-c", fmt.Sprintf("%s %s", command, args))
-	if !insideDocker() {
+	if !InsideDocker() {
 		cmd = exec.Command(command, args)
 	}
 	output, err := cmd.CombinedOutput()
 	return string(output), err
 }
 
-// executeCode executes the code based on the specified language
-func executeCode(language string, codeFile *os.File, username string) (string, float64, error) {
+// ExecuteCode executes the code based on the specified language
+func ExecuteCode(language string, codeFile *os.File, username string) (string, float64, error) {
 	var output string
 	var err error
 	startTime := time.Now()

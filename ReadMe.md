@@ -15,11 +15,9 @@
 ## To do
 
 1. Figure out GRPC vs HTTP. Which is more suitable and better?
-2. Adding security and preventing malicious code. Prevent other network calls.
-3. Refactor http server code.
-4. Adding metrics and logging.
-5. Deployment(GCP, AWS or Azure) and kubernetes. Networking, VPC and other unknowns
-6. Add tests for Docker.
+2. Prevent random network calls. Networking, VPC and other unknowns
+3. Adding metrics and logging.
+4. Deployment(GCP, AWS or Azure) and kubernetes. 
 
 ## Run Steps
 

@@ -2,7 +2,10 @@
 FROM golang:1.17.2-alpine3.14
 
 # Add acl package for fine-grained control on /tmp files
-RUN apk add acl
+RUN apk add acl openjdk11 python3
+
+# Copy the server code to the container
+COPY . /app
 
 # Set the permissions of the new user's home directory and all other directories
 RUN chmod 701 /home && \
@@ -24,24 +27,11 @@ RUN chmod 701 /home && \
     chmod 701 /usr/bin && \
     chmod 701 /srv && \
     chmod 701 /usr/sbin && \
-    chmod 701 /tmp
+    chmod 701 /tmp && \
+    chmod 701 /app
 
-# Set the ownership of all directories to root
-#RUN #chown -R root:root /*
-#
-## Set the permissions of all directories to be readable and accessible only by root
-RUN #chmod -R 701 /*
-#
 # Set the working directory to /app
 WORKDIR /app/http_server
-
-# Install Java and Python
-RUN apk add openjdk11 python3
-
-# Copy the server code to the container
-COPY . /app
-
-RUN chmod 701 /app
 
 # Build the server executable
 RUN go build -o server
