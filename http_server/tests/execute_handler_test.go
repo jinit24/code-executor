@@ -54,6 +54,15 @@ func Test_executeHandler(t *testing.T) {
 			}`,
 			expectedTimeTaken: 1.0,
 		},
+		{
+			name: "Test with Input (Python)",
+			requestBody: `{
+				"language": "python",
+				"code": "username = input()\nname = input()\nprint(\"name is: \" + username)\nprint(\"Username is: \" + name)\n",
+				"input" : "user1\nuser2"
+			}`,
+			expectedOutput: "name is: user1\nUsername is: user2\n",
+		},
 	}
 
 	for _, tc := range testCases {

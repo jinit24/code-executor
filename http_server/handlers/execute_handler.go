@@ -15,6 +15,7 @@ type CodeExecuteRequest struct {
 	Language  string `json:"language"`   // Programming language of the code (e.g., "java", "python")
 	Code      string `json:"code"`       // Code to execute
 	ClassName string `json:"class_name"` // Class Name used for Java
+	Input     string `json:"input"`      // Class Name used for Java
 }
 
 // CodeExecuteResponse is the response body for code execution
@@ -27,10 +28,8 @@ type CodeExecuteResponse struct {
 // ExecuteHandler is the HTTP handler for code execution requests
 func ExecuteHandler(w http.ResponseWriter, r *http.Request) {
 
-	//logger := log.New(os.Stdout, "", log.LstdFlags)
-
 	// parse request into a CodeExecuteRequest struct and return error on failure
-	request, response := preProcessRequest(w, r)
+	request, response := PreProcessRequest(w, r)
 	w.Header().Set("Content-Type", "application/json")
 
 	if response.Error != "" {
@@ -54,8 +53,7 @@ func parseRequest(body []byte) (CodeExecuteRequest, error) {
 	return request, nil
 }
 
-func preProcessRequest(w http.ResponseWriter, r *http.Request) (CodeExecuteRequest, CodeExecuteResponse) {
-
+func PreProcessRequest(w http.ResponseWriter, r *http.Request) (CodeExecuteRequest, CodeExecuteResponse) {
 	//logger.Printf("Received request: %s %s %s", r.Method, r.URL.Path, r.RemoteAddr)
 	// Read the request body
 	body, err := io.ReadAll(r.Body)
@@ -101,7 +99,7 @@ func processRequest(w http.ResponseWriter, request CodeExecuteRequest) CodeExecu
 	}
 
 	// Execute the code based on the specified language
-	response, timeTaken, err := utils.ExecuteCode(request.Language, codeFile, username)
+	response, timeTaken, err := utils.ExecuteCode(request.Language, codeFile, request.Input, username)
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
 		return CodeExecuteResponse{Output: response, Error: err.Error(), Time: timeTaken}

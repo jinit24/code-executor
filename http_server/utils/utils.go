@@ -3,11 +3,13 @@ package utils
 import (
 	"errors"
 	"fmt"
-	"github.com/google/uuid"
 	"io"
 	"os"
 	"os/exec"
+	"strings"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 func InsideDocker() bool {
@@ -100,28 +102,29 @@ func getFileExtension(language string) (string, error) {
 	}
 }
 
-func executeCommandAndGetError(command string, args string, username string) (string, error) {
+func executeCommandAndGetError(command string, args string, input string, username string) (string, error) {
 	cmd := exec.Command("su", username, "-c", fmt.Sprintf("%s %s", command, args))
 	if !InsideDocker() {
 		cmd = exec.Command(command, args)
 	}
+	cmd.Stdin = strings.NewReader(input)
 	output, err := cmd.CombinedOutput()
 	return string(output), err
 }
 
 // ExecuteCode executes the code based on the specified language
-func ExecuteCode(language string, codeFile *os.File, username string) (string, float64, error) {
+func ExecuteCode(language string, codeFile *os.File, input string, username string) (string, float64, error) {
 	var output string
 	var err error
 	startTime := time.Now()
 	switch language {
 	case "java":
-		output, err = executeCommandAndGetError("java", codeFile.Name(), username) // compile the Java code
+		output, err = executeCommandAndGetError("java", codeFile.Name(), input, username) // compile the Java code
 	case "python":
-		output, err = executeCommandAndGetError("python3", codeFile.Name(), username)
+		output, err = executeCommandAndGetError("python3", codeFile.Name(), input, username)
 	default:
-		return "", float64(time.Now().Sub(startTime)) / 1e9, errors.New(fmt.Sprintf("Unsuppported langauge %s", language))
+		return "", float64(time.Since(startTime)) / 1e9, errors.New(fmt.Sprintf("Unsuppported langauge %s", language))
 	}
-	timeTaken := float64(time.Now().Sub(startTime)) / 1e9
+	timeTaken := float64(time.Since(startTime)) / 1e9
 	return output, timeTaken, err
 }
