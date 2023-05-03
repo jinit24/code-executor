@@ -1,9 +1,9 @@
 package tests
 
 import (
-	"code-executor/http_server/handlers"
 	"encoding/json"
 	"fmt"
+	"github.com/jinit24/code-executor/http_server/handlers"
 	"net/http"
 	"net/http/httptest"
 	"strconv"

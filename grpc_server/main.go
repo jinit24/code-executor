@@ -1,7 +1,7 @@
 package main
 
 import (
-	codeExecutionProto "code-executor/grpc_server/proto"
+	codeExecutionProto "github.com/jinit24/code-executor/grpc_server/proto"
 	"google.golang.org/grpc"
 	"log"
 	"net"

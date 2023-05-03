@@ -1,8 +1,8 @@
 package main
 
 import (
-	codeExecutionProto "code-executor/grpc_server/proto"
 	"context"
+	codeExecutionProto "github.com/jinit24/code-executor/grpc_server/proto"
 	"os"
 	"strconv"
 	"time"

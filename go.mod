@@ -1,4 +1,4 @@
-module code-executor
+module github.com/jinit24/code-executor
 
 go 1.20
 

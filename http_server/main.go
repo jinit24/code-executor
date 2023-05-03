@@ -1,8 +1,8 @@
 package main
 
 import (
-	"code-executor/http_server/handlers"
-	"code-executor/http_server/middleware"
+	"github.com/jinit24/code-executor/http_server/handlers"
+	"github.com/jinit24/code-executor/http_server/middleware"
 	"log"
 	"net/http"
 

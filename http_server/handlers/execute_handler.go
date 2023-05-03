@@ -1,9 +1,9 @@
 package handlers
 
 import (
-	"code-executor/http_server/utils"
 	"encoding/json"
 	"fmt"
+	"github.com/jinit24/code-executor/http_server/utils"
 	"io"
 	"net/http"
 	"os"
