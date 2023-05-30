@@ -9,7 +9,7 @@ import (
 
 func main() {
 	// Create the listener for the gRPC server
-	listener, err := net.Listen("localhost", ":8081")
+	listener, err := net.Listen("tcp", ":8081")
 	if err != nil {
 		log.Fatalf("Failed to listen: %v", err)
 	}

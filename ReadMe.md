@@ -13,11 +13,9 @@
 2. But no idea on how to test this.
 
 ## To do
+1. Work on actual server front-end and back-end
+2. Figure out GRPC vs HTTP. Which is more suitable and better? Features required - rate limiting, throttling, metrics and logs.
 
-1. Figure out GRPC vs HTTP. Which is more suitable and better?
-2. Prevent random network calls. Networking, VPC and other unknowns
-3. Adding metrics and logging.
-4. Deployment(GCP, AWS or Azure) and kubernetes. 
 
 ## Run Steps
 

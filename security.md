@@ -1,10 +1,10 @@
 # Security Concerns
 
 ## Requirements
-1. Networking - Prevent access to rest of the internet to download or upload data. Access to be restricted only to backed service.
+1. Networking - Prevent access to rest of the internet to download or upload data. Access to be restricted only to backed service. (Done using k8s networking policy)
 2. File System Access - Non-root mode, java/python code cannot create/edit/delete files. (Done)
 
-### Implementing file system access Ideas
+## Implementing file system access Ideas
 
 #### Idea 1
 1. We create a new user and assign it read/execute permissions to all files and newly created files in /tmp.   
@@ -21,6 +21,10 @@
 6. Return response. (Done)
 
 NEEDS VERIFICATION - Added security_test
+
+### Idea 3
+1. Using k8s security context - https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+2. This might be useful as well - https://kubernetes.io/docs/tutorials/security/apparmor/
 
 ## Useful feature 
 1. Audit logging https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
